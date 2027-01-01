@@ -47,6 +47,20 @@ python .github/script/trigger.py
 
 This changes the tracked log file. Review the diff before committing it.
 
+## COBOL examples
+
+The `scripts/` directory contains a Hello, World program and a prime-number
+checker. With GnuCOBOL installed, compile and run either program from the
+repository root:
+
+```bash
+cobc -x -o /tmp/hello_world scripts/hello_world.cob
+/tmp/hello_world
+
+cobc -x -o /tmp/prime_calculator scripts/prime_calculator.cob
+/tmp/prime_calculator
+```
+
 ## Project layout
 
 ```text
@@ -54,6 +68,9 @@ This changes the tracked log file. Review the diff before committing it.
   script/trigger.py                 # Appends one UTC execution record
   workflows/create-timestamp.yml   # Daily schedule and manual workflow
 logs/execution_log.json            # Recorded execution history
+scripts/
+  hello_world.cob                   # Prints a greeting
+  prime_calculator.cob              # Checks whether an integer is prime
 ```
 
 ## Improvements to consider
