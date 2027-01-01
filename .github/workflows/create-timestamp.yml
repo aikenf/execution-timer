@@ -22,6 +22,8 @@ jobs:
           python-version: "3.12"
 
       - name: Run trigger script
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: python .github/script/trigger.py
 
       - name: Commit execution log

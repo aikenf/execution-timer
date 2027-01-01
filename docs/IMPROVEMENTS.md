@@ -4,15 +4,15 @@ Execution Timer is currently a compact scheduled GitHub Actions workflow and JSO
 
 ## Code
 
-### 1. Record the scheduled time and calculate lateness
+### 1. Keep the delay measurement aligned with the schedule
 
-The workflow runs on a cron schedule, but the Python script records only when it executes. As a result, the current log cannot tell how late a scheduled run was. Add a scheduled-time value to each record and calculate:
+The logger now records the intended daily schedule occurrence alongside its observed start time and calculates:
 
 ```text
 delay_seconds = actual_start_timestamp - scheduled_timestamp
 ```
 
-For scheduled runs, the workflow can pass the intended schedule time to the script; for a manual run, mark the trigger as manual and leave scheduled-time/delay fields absent or null. Keep all timestamps in UTC and document that GitHub Actions schedules are best-effort.
+The workflow passes its cron expression to the script. GitHub's schedule event does not include the exact intended instant, so the logger derives the most recent matching daily UTC occurrence at or before script start. Manual and local runs are marked separately and have null scheduled-time/delay fields. If a scheduled run is delayed by more than 24 hours, its intended occurrence may be ambiguous.
 
 ### 2. Make log writes resilient
 
@@ -22,9 +22,9 @@ The script assumes the existing file is valid JSON with an `executions` list, an
 
 Every successful workflow run appends an entry and commits the complete JSON history. That is simple and appropriate for a small log, but both repository history and update cost grow over time. If run frequency or history grows, archive old records or move the data to storage designed for append-oriented events. Configure workflow concurrency if scheduled and manual runs must not race while updating `main`.
 
-### 4. Add focused tests
+### 4. Expand focused tests as the schedule evolves
 
-Tests should cover creating a new log, appending to an existing log, UTC timestamp fields, malformed input, and the scheduled-versus-manual record shape. Keep the clock and output path injectable if needed to make those cases deterministic.
+Tests cover delay calculation, day-boundary behavior, unsupported cron forms, and manual/local records. If the workflow schedule or logger input handling grows more complex, add workflow-level checks and tests for malformed JSON. The clock and log path are injectable for deterministic script tests.
 
 ## UI
 
@@ -34,14 +34,14 @@ A useful first UI would be a lightweight GitHub Pages dashboard that reads the p
 
 - Most recent run and its UTC time.
 - Recent runs in a sortable, accessible table.
-- A chart of actual execution time and, once available, cron delay.
+- A chart of actual execution time and measured cron delay.
 - A clear empty/error state when the log cannot be loaded.
 
-Use responsive layout, readable contrast, keyboard-accessible controls, and explicit UTC labels. Avoid presenting actual run times as schedule-delay measurements until the intended schedule time is recorded.
+Use responsive layout, readable contrast, keyboard-accessible controls, and explicit UTC labels. For legacy entries without scheduled-time fields, show the observed timestamp but no delay value.
 
 ## Suggested order
 
-1. Define a versioned log schema that distinguishes scheduled and manual runs.
-2. Implement and test delay calculation and resilient log writing.
-3. Add the dashboard against that documented schema.
+1. Keep the scheduled-time derivation aligned with any changes to the workflow cron expression.
+2. Harden log writes and add explicit schema validation.
+3. Add the dashboard against the documented scheduled/manual record shape.
 4. Revisit storage and archival if the history becomes large.
