@@ -27,7 +27,7 @@ For scheduled runs, the intended occurrence is derived from the workflow's numer
 
 The workflow commits the updated log to `main`. No third-party Python packages are required; the workflow uses Python 3.12.
 
-See [`CHANGELOG.md`](CHANGELOG.md) for changes being prepared for the next release.
+See [`CHANGELOG.md`](CHANGELOG.md) for release history and upcoming changes.
 
 ### Measurement caveat
 

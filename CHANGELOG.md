@@ -4,6 +4,8 @@ Notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Added
 
 - Calculate scheduled-run delay in seconds from the workflow's daily UTC cron expression.
