@@ -454,6 +454,15 @@
       "unix_timestamp": 1798801167.5491292,
       "iso_timestamp": "2027-01-01T10:59:27.549130+00:00",
       "description": "Cron execution recorded"
+    },
+    {
+      "unix_timestamp": 1798885078.846929,
+      "iso_timestamp": "2027-01-02T10:17:58.846929+00:00",
+      "trigger": "schedule",
+      "scheduled_unix_timestamp": 1798859640.0,
+      "scheduled_iso_timestamp": "2027-01-02T03:14:00+00:00",
+      "delay_seconds": 25438.846929073334,
+      "description": "Execution recorded"
     }
   ]
 }
